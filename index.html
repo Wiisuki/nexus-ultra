@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS ULTRA</title>
+<style>
+:root {
+  --bg:#090b12;
+  --panel:#111520;
+  --panel2:#171d2a;
+  --line:#252c3b;
+  --text:#edf0fa;
+  --muted:#858da3;
+  --accent:#a78bfa;
+  --accent2:#70d9ef;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,Arial,sans-serif;min-height:100vh;
+}
+button,input{font:inherit}
+button{cursor:pointer;color:inherit}
+.layout{display:flex;min-height:100vh}
+.sidebar{
+  width:250px;background:#0d111b;border-right:1px solid var(--line);
+  padding:23px 15px;display:flex;flex-direction:column;flex-shrink:0;
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:3px;padding:8px 9px 32px}
+.logo span{color:var(--accent)}
+.side-label{
+  color:#777f96;font-size:10px;letter-spacing:2px;
+  margin:20px 8px 10px;font-weight:bold
+}
+.nav{
+  border:1px solid transparent;background:transparent;text-align:left;
+  padding:12px 13px;border-radius:11px;color:#aab1c2;
+  margin:2px 0;width:100%;font-size:14px
+}
+.nav:hover,.nav.active{background:#1a2030;color:white;border-color:#30394c}
+.nav.active{box-shadow:inset 3px 0 var(--accent)}
+.sidebar-bottom{margin-top:auto}
+.main{flex:1;min-width:0;padding:27px 34px;max-width:1600px;margin:auto;width:100%}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted)}
+.top-actions{display:flex;gap:9px}
+.small-btn,.action-btn{
+  background:var(--panel2);border:1px solid var(--line);
+  border-radius:10px;padding:10px 13px
+}
+.small-btn:hover,.action-btn:hover{border-color:var(--accent)}
+h1{font-size:36px;margin:34px 0 8px;letter-spacing:-1px}
+.subtitle{color:var(--muted);margin:0 0 28px}
+.hero{
+  background:radial-gradient(ellipse at 85% 0%,#292044 0%,transparent 52%),
+  linear-gradient(120deg,#171c2d,#111725);
+  border:1px solid #2b3043;border-radius:20px;padding:30px;
+  position:relative;overflow:hidden
+}
+.hero:after{
+  content:"";position:absolute;width:250px;height:250px;border-radius:50%;
+  border:1px solid #ffffff12;right:5%;top:-120px;
+  box-shadow:0 0 0 25px #ffffff05,0 0 0 55px #ffffff04
+}
+.hero-tag{font-size:11px;color:var(--accent2);letter-spacing:3px}
+.clock{font-size:54px;font-weight:300;margin:12px 0 3px}
+.date{font-size:12px;color:#a5aec2;letter-spacing:2px}
+.search{
+  display:flex;gap:10px;margin-top:25px;max-width:720px;
+  background:#090e19;border:1px solid #34394e;border-radius:13px;padding:7px
+}
+.search input{
+  flex:1;min-width:0;background:transparent;border:0;outline:0;
+  padding:10px;color:white
+}
+.primary{
+  background:var(--accent);color:#100d1c;border:0;
+  border-radius:9px;padding:0 22px;font-weight:800
+}
+.primary:hover{filter:brightness(1.12)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:30px 0 14px}
+.section-head h2{font-size:13px;letter-spacing:2px;margin:0}
+.muted{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:13px}
+.app{
+  min-height:125px;border:1px solid var(--line);border-radius:15px;
+  background:var(--panel);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:12px;
+  transition:.18s;text-align:center;padding:15px
+}
+.app:hover{transform:translateY(-3px);border-color:var(--accent);background:#1a2030}
+.app-icon{font-size:30px}
+.app-name{font-size:13px;font-weight:600}
+.link-card{
+  display:flex;align-items:center;gap:12px;padding:14px;
+  border:1px solid var(--line);border-radius:12px;background:var(--panel)
+}
+.link-card .app-icon{font-size:22px}
+.link-card .app-name{flex:1}
+.link-card button{background:transparent;border:0;color:var(--muted)}
+.page{display:none}.page.active{display:block}
+.panel{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:15px;padding:22px;margin:18px 0
+}
+.panel h3{margin:0 0 9px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 0;border-bottom:1px solid var(--line)}
+.setting-row:last-child{border:0}
+.field{
+  background:#090e19;border:1px solid var(--line);border-radius:9px;
+  padding:11px;color:white;outline:none;min-width:0
+}
+.modal-bg{
+  display:none;position:fixed;inset:0;background:#000b;
+  z-index:10;align-items:center;justify-content:center;padding:20px
+}
+.modal-bg.show{display:flex}
+.modal{
+  width:min(900px,100%);background:#121722;border:1px solid #343b4d;
+  border-radius:17px;overflow:hidden;box-shadow:0 25px 90px #000a
+}
+.modal-top{padding:13px 17px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.modal-top strong{flex:1}
+.close{background:#252c3b;border:0;border-radius:8px;padding:9px 13px}
+.address-row{display:flex;gap:8px;padding:12px;border-bottom:1px solid var(--line)}
+.address-row input{flex:1}
+.browser-content{
+  min-height:300px;background:#f7f8fc;color:#263042;
+  display:flex;align-items:center;justify-content:center;text-align:center;padding:30px
+}
+.browser-content h2{margin-bottom:8px}
+.browser-content p{color:#657084;line-height:1.6;max-width:460px}
+.command-box{width:min(520px,100%);background:var(--panel);border:1px solid #45405e;border-radius:15px;padding:12px}
+.command-box input{width:100%;margin-bottom:10px}
+.command-item{padding:12px;border-radius:8px;cursor:pointer;color:#c5cadd}
+.command-item:hover{background:#252b3b}
+.toast{
+  position:fixed;bottom:25px;left:50%;transform:translateX(-50%);
+  background:#252b3b;border:1px solid #454d61;padding:12px 18px;
+  border-radius:10px;display:none;z-index:30
+}
+body.lite *{animation:none!important;transition:none!important}
+body.lite .hero{background:#151b29}
+@media(max-width:700px){
+ .sidebar{width:68px;padding:15px 8px}
+ .logo{font-size:0;padding:12px 4px 25px}
+ .logo:after{content:"N";font-size:23px}
+ .nav{font-size:0;text-align:center;padding:13px 3px}
+ .nav::first-letter{font-size:17px}
+ .side-label{font-size:0;margin:10px 0}
+ .main{padding:20px 15px}
+ h1{font-size:29px}
+ .clock{font-size:42px}
+ .hero{padding:22px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="logo">NEXUS <span>ULTRA</span></div>
+
+  <div class="side-label">WORKSPACE</div>
+  <button class="nav active" data-page="home">⌂ &nbsp; Home</button>
+  <button class="nav" data-page="apps">◇ &nbsp; Applications</button>
+  <button class="nav" data-page="links">↗ &nbsp; Links</button>
+  <button class="nav" data-page="browser">▣ &nbsp; Browser</button>
+
+  <div class="side-label">YOUR SPACE</div>
+  <button class="nav" id="addLink">＋ &nbsp; Add shortcut</button>
+  <button class="nav" data-page="themes">◐ &nbsp; Themes</button>
+  <button class="nav" data-page="settings">⚙ &nbsp; Settings</button>
+
+  <div class="sidebar-bottom">
+    <button class="nav" id="liteToggle">◉ &nbsp; Lite mode</button>
+    <button class="nav" id="commandOpen">⌘ &nbsp; Command palette</button>
+  </div>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <div class="eyebrow" id="topDate">YOUR PERSONAL WEB SPACE</div>
+    <div class="top-actions">
+      <button class="small-btn" id="liteButton">Lite mode</button>
+      <button class="small-btn" id="commandButton">⌘ K</button>
+    </div>
+  </div>
+
+  <section class="page active" id="home">
+    <h1>Welcome back.</h1>
+    <p class="subtitle">Your space. Your shortcuts. Your world.</p>
+    <div class="hero">
+      <div class="hero-tag">NEXUS ULTRA / PERSONAL WORKSPACE</div>
+      <div class="clock" id="clock">--:--</div>
+      <div class="date" id="date">LOADING DATE</div>
+      <form class="search" id="searchForm">
+        <input id="searchInput" placeholder="Search the web or enter a website..." autocomplete="off">
+        <button class="primary">SEARCH</button>
+      </form>
+    </div>
+
+    <div class="section-head">
+      <h2>YOUR APPLICATIONS</h2>
+      <button class="small-btn" data-goto="apps">View all →</button>
+    </div>
+    <div class="grid" id="homeApps"></div>
+
+    <div class="section-head">
+      <h2>YOUR SHORTCUTS</h2>
+      <button class="small-btn" id="homeAdd">＋ Add</button>
+    </div>
+    <div class="grid" id="homeLinks"></div>
+  </section>
+
+  <section class="page" id="apps">
+    <h1>Applications</h1>
+    <p class="subtitle">Your favorite places, all in one workspace.</p>
+    <div class="grid" id="allApps"></div>
+  </section>
+
+  <section class="page" id="links">
+    <h1>Your links</h1>
+    <p class="subtitle">Your saved shortcuts.</p>
+    <button class="action-btn" id="linksAdd">＋ Add shortcut</button>
+    <div class="grid" id="allLinks" style="margin-top:18px"></div>
+  </section>
+
+  <section class="page" id="browser">
+    <h1>Browser</h1>
+    <p class="subtitle">Open websites in your regular browser.</p>
+    <div class="panel">
+      <h3>Open a website</h3>
+      <form class="search" id="browserForm">
+        <input id="browserInput" placeholder="Enter a website address...">
+        <button class="primary">GO</button>
+      </form>
+      <p class="muted">Websites open in a new browser tab. Access depends on your network and the website's own settings.</p>
+    </div>
+  </section>
+
+  <section class="page" id="themes">
+    <h1>Appearance</h1>
+    <p class="subtitle">Choose the look of your workspace.</p>
+    <div class="panel">
+      <h3>Accent color</h3>
+      <div class="setting-row"><span>Violet</span><button class="action-btn" data-color="#a78bfa">Select</button></div>
+      <div class="setting-row"><span>Ocean blue</span><button class="action-btn" data-color="#70d9ef">Select</button></div>
+      <div class="setting-row"><span>Emerald</span><button class="action-btn" data-color="#65d6a0">Select</button></div>
+      <div class="setting-row"><span>Rose</span><button class="action-btn" data-color="#f28ab2">Select</button></div>
+    </div>
+  </section>
+
+  <section class="page" id="settings">
+    <h1>Settings</h1>
+    <p class="subtitle">Manage your NEXUS workspace.</p>
+    <div class="panel">
+      <div class="setting-row"><span>Workspace name</span><input class="field" id="workspaceName" value="NEXUS ULTRA"></div>
+      <div class="setting-row"><span>Lite mode</span><button class="action-btn" id="settingsLite">Toggle</button></div>
+      <div class="setting-row"><span>Reset saved shortcuts</span><button class="action-btn" id="resetLinks">Reset</button></div>
+      <div class="setting-row"><span>Keyboard shortcuts</span><span class="muted">Ctrl + K opens command palette</span></div>
+    </div>
+  </section>
+</main>
+</div>
+
+<div class="modal-bg" id="browserModal">
+  <div class="modal">
+    <div class="modal-top">
+      <strong>NEXUS BROWSER</strong>
+      <button class="close" id="newTab">＋ New tab</button>
+      <button class="close" id="closeBrowser">✕</button>
+    </div>
+    <form class="address-row" id="modalBrowserForm">
+      <input class="field" id="modalAddress" placeholder="Enter a website address...">
+      <button class="action-btn">GO</button>
+    </form>
+    <div class="browser-content">
+      <div>
+        <div style="font-size:35px">✧</div>
+        <h2>A fresh start.</h2>
+        <p>Enter a website in the address bar to open it in a new browser tab. This workspace does not disguise or bypass network restrictions.</p>
+        <button class="primary" id="openSearch">SEARCH THE WEB</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="commandModal">
+  <div class="command-box">
+    <input class="field" id="commandInput" placeholder="Type a command...">
+    <div id="commandItems"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const apps = [
+  {name:"Google",icon:"🔎",url:"https://www.google.com"},
+  {name:"Wikipedia",icon:"📚",url:"https://www.wikipedia.org"},
+  {name:"YouTube",icon:"▶️",url:"https://www.youtube.com"},
+  {name:"DuckDuckGo",icon:"🦆",url:"https://duckduckgo.com"},
+  {name:"GitHub",icon:"🐙",url:"https://github.com"},
+  {name:"Khan Academy",icon:"🎓",url:"https://www.khanacademy.org"},
+  {name:"NASA",icon:"🚀",url:"https://www.nasa.gov"},
+  {name:"Britannica",icon:"🌎",url:"https://www.britannica.com"}
+];
+
+const defaultLinks = [
+  {name:"Wikipedia",icon:"📚",url:"https://www.wikipedia.org"},
+  {name:"GitHub",icon:"🐙",url:"https://github.com"}
+];
+
+let links = JSON.parse(localStorage.getItem("nexusLinks") || "null") || defaultLinks;
+let lite = localStorage.getItem("nexusLite")==="true";
+
+function saveLinks(){
+  localStorage.setItem("nexusLinks",JSON.stringify(links));
+}
+function toast(message){
+  $("toast").textContent=message;
+  $("toast").style.display="block";
+  clearTimeout(window.toastTimer);
+  window.toastTimer=setTimeout(()=>$("toast").style.display="none",2200);
+}
+function openSite(value){
+  let url=value.trim();
+  if(!url)return;
+  if(!/^https?:\/\//i.test(url)){
+    if(url.includes(".")&&!url.includes(" "))url="https://"+url;
+    else url="https://www.google.com/search?q="+encodeURIComponent(url);
+  }
+  try{
+    const parsed=new URL(url);
+    if(!["http:","https:"].includes(parsed.protocol))throw Error();
+    window.open(parsed.href,"_blank","noopener,noreferrer");
+  }catch(e){toast("Please enter a valid website address.");}
+}
+function makeAppCard(item){
+  const button=document.createElement("button");
+  button.className="app";
+  button.innerHTML=`<span class="app-icon">${item.icon}</span><span class="app-name">${item.name}</span>`;
+  button.addEventListener("click",()=>openSite(item.url));
+  return button;
+}
+function render(){
+  $("homeApps").replaceChildren(...apps.slice(0,5).map(makeAppCard));
+  $("allApps").replaceChildren(...apps.map(makeAppCard));
+  const makeLink=(item,index)=>{
+    const card=document.createElement("div");
+    card.className="app";
+    card.innerHTML=`<span class="app-icon">${item.icon||"🔗"}</span><span class="app-name"></span><span class="muted">Open ↗</span>`;
+    card.querySelector(".app-name").textContent=item.name;
+    card.addEventListener("click",()=>openSite(item.url));
+    return card;
+  };
+  $("homeLinks").replaceChildren(...links.slice(0,5).map(makeLink));
+  $("allLinks").replaceChildren(...links.map((item,index)=>{
+    const card=makeLink(item,index);
+    const remove=document.createElement("button");
+    remove.className="small-btn";
+    remove.textContent="Remove";
+    remove.addEventListener("click",e=>{
+      e.stopPropagation();
+      links.splice(index,1);saveLinks();render();toast("Shortcut removed.");
+    });
+    card.append(remove);
+    return card;
+  }));
+}
+function showPage(name){
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===name));
+  document.querySelectorAll(".nav[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+  if(name==="browser")$("browserModal").classList.add("show");
+}
+function addLink(){
+  const name=prompt("What should this shortcut be called?");
+  if(!name||!name.trim())return;
+  const url=prompt("Enter the website address:");
+  if(!url||!url.trim())return;
+  let address=url.trim();
+  if(!/^https?:\/\//i.test(address))address="https://"+address;
+  try{
+    const parsed=new URL(address);
+    if(!["http:","https:"].includes(parsed.protocol))throw Error();
+    links.push({name:name.trim(),icon:"🔗",url:parsed.href});
+    saveLinks();render();toast("Shortcut saved.");
+  }catch(e){toast("That address doesn't look valid.");}
+}
+function updateClock(){
+  const now=new Date();
+  $("clock").textContent=now.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+  $("date").textContent=now.toLocaleDateString([], {weekday:"long",year:"numeric",month:"long",day:"numeric"}).toUpperCase();
+}
+function toggleLite(){
+  lite=!lite;
+  document.body.classList.toggle("lite",lite);
+  localStorage.setItem("nexusLite",lite);
+  $("liteButton").textContent=lite?"Lite mode: ON":"Lite mode";
+  toast(lite?"Lite mode enabled.":"Lite mode disabled.");
+}
+function openCommand(){
+  $("commandModal").classList.add("show");
+  $("commandInput").value="";
+  renderCommands("");
+  $("commandInput").focus();
+}
+const commands=[
+  ["Home","home"],["Applications","apps"],["Your links","links"],
+  ["Browser","browser"],["Appearance","themes"],["Settings","settings"]
+];
+function renderCommands(query){
+  const results=commands.filter(c=>c[0].toLowerCase().includes(query.toLowerCase()));
+  $("commandItems").replaceChildren(...results.map(c=>{
+    const item=document.createElement("div");
+    item.className="command-item";
+    item.textContent="↗  "+c[0];
+    item.onclick=()=>{$("commandModal").classList.remove("show");showPage(c[1]);};
+    return item;
+  }));
+}
+
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.goto)));
+$("searchForm").addEventListener("submit",e=>{e.preventDefault();openSite($("searchInput").value);});
+$("browserForm").addEventListener("submit",e=>{e.preventDefault();openSite($("browserInput").value);});
+$("modalBrowserForm").addEventListener("submit",e=>{e.preventDefault();openSite($("modalAddress").value);});
+$("addLink").onclick=addLink;
+$("homeAdd").onclick=addLink;
+$("linksAdd").onclick=addLink;
+$("liteToggle").onclick=toggleLite;
+$("liteButton").onclick=toggleLite;
+$("settingsLite").onclick=toggleLite;
+$("commandOpen").onclick=openCommand;
+$("commandButton").onclick=openCommand;
+$("commandInput").addEventListener("input",e=>renderCommands(e.target.value));
+$("closeBrowser").onclick=()=>$("browserModal").classList.remove("show");
+$("newTab").onclick=()=>{$("modalAddress").value="";$("modalAddress").focus();};
+$("openSearch").onclick=()=>openSite("https://www.google.com");
+$("commandModal").addEventListener("click",e=>{if(e.target===$("commandModal"))$("commandModal").classList.remove("show");});
+$("browserModal").addEventListener("click",e=>{if(e.target===$("browserModal"))$("browserModal").classList.remove("show");});
+$("resetLinks").onclick=()=>{
+  if(confirm("Reset all saved shortcuts?")){
+    links=[...defaultLinks];saveLinks();render();toast("Shortcuts reset.");
+  }
+};
+$("workspaceName").addEventListener("change",e=>{
+  const name=e.target.value.trim()||"NEXUS ULTRA";
+  document.querySelector(".logo").innerHTML=name.replace("ULTRA",'<span>ULTRA</span>');
+  toast("Workspace name updated.");
+});
+document.querySelectorAll("[data-color]").forEach(b=>b.onclick=()=>{
+  document.documentElement.style.setProperty("--accent",b.dataset.color);
+  localStorage.setItem("nexusAccent",b.dataset.color);
+  toast("Accent color updated.");
+});
+document.addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){
+    e.preventDefault();openCommand();
+  }
+  if(e.key==="Escape"){
+    $("commandModal").classList.remove("show");
+    $("browserModal").classList.remove("show");
+  }
+});
+if(lite)document.body.classList.add("lite");
+const savedAccent=localStorage.getItem("nexusAccent");
+if(savedAccent)document.documentElement.style.setProperty("--accent",savedAccent);
+$("liteButton").textContent=lite?"Lite mode: ON":"Lite mode";
+render();updateClock();setInterval(updateClock,1000);
+</script>
+</body>
+</html>
